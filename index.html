@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBI SURYA - Secure Incident Reporting & Tracking System</title>
+  <meta name="description" content="Report crimes, track case status online, and access admin analytics using CBI SURYA secure, decentralized dashboard.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <!-- Shield SVG Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; color: white;">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <span class="logo-text">CBI SURYA</span>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-page="home">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          Welcome Hub
+        </a>
+        <a href="#" class="nav-item" data-page="report">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+          File Case Report
+        </a>
+        <a href="#" class="nav-item" data-page="tracking">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          Case Tracker
+        </a>
+        <a href="#" class="nav-item" data-page="admin">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          Admin Dashboard
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>CBI SURYA v1.0.0</p>
+        <p style="font-size: 0.7rem; margin-top: 0.25rem;">Secure Encrypted Sandbox</p>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT FRAME -->
+    <main class="main-content">
+      
+      <!-- ======================================================== -->
+      <!-- SECTION 1: HOME PAGE / WELCOME HUB -->
+      <!-- ======================================================== -->
+      <section id="home-section" class="page-section active">
+        <div class="page-header">
+          <h1>Welcome to CBI SURYA</h1>
+          <p>Online citizen portal for secure, anonymous emergency reporting and complaint tracking.</p>
+        </div>
+
+        <div class="welcome-grid">
+          <div>
+            <!-- Banner Card -->
+            <div class="glass-card hero-banner">
+              <h2>Secure Digital Registry & Community Watch</h2>
+              <p style="margin-bottom: 1.5rem; color: var(--text-secondary); max-width: 500px;">
+                Report emergencies or crime observations safely. Submissions can be encrypted, and filed anonymously to protect citizen safety.
+              </p>
+              <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-primary" onclick="triggerNavigation('report')">
+                  File Case Report
+                </button>
+                <button class="btn btn-secondary" onclick="triggerNavigation('tracking')">
+                  Track Existing Case
+                </button>
+              </div>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="action-cards-container">
+              <div class="action-card emergency-btn" onclick="triggerNavigation('report'); document.getElementById('select-crime-severity').value='Emergency';">
+                <div class="action-icon">🚨</div>
+                <h3>Immediate Threat</h3>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">Direct reporting portal for active safety threats and urgent security matters.</p>
+              </div>
+
+              <div class="action-card" onclick="triggerNavigation('report'); document.getElementById('select-crime-category').value='Cybercrime';">
+                <div class="action-icon">💻</div>
+                <h3>Cyber Incident</h3>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">Report phishing scams, financial identity hacks, or online harassment.</p>
+              </div>
+
+              <div class="action-card" onclick="triggerNavigation('report'); document.getElementById('select-crime-category').value='Theft';">
+                <div class="action-icon">🎒</div>
+                <h3>Larceny / Theft</h3>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">Register vehicle burglaries, stolen goods, or property robbery complaints.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right hand info widgets -->
+          <div>
+            <div class="glass-card">
+              <h3 style="margin-bottom: 1rem;">Live Security Analytics</h3>
+              
+              <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.75rem;">
+                <span style="color: var(--text-secondary);">Active Cases Logged:</span>
+                <strong id="home-metrics-count" style="color: var(--accent-cyan);">0</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.75rem;">
+                <span style="color: var(--text-secondary);">Case Clearance Rate:</span>
+                <strong id="home-metrics-rate" style="color: var(--color-resolved);">100%</strong>
+              </div>
+              
+              <div class="alert-ticker" style="margin-top: 1.5rem;">
+                <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted);">Local Safety Broadcasts</h4>
+                
+                <div class="alert-item danger">
+                  <div>
+                    <strong>Phishing Alert Warning</strong>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Avoid emails claiming utility shutoffs from unofficial sender domains.</p>
+                    <div class="alert-meta">Updated: 2 hours ago</div>
+                  </div>
+                </div>
+
+                <div class="alert-item info">
+                  <div>
+                    <strong>Transit CCTV Expansion</strong>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Vandalism and bike rack cameras upgraded at Central Metro station.</p>
+                    <div class="alert-meta">Updated: 1 day ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SECTION 2: MULTI-STEP REPORT WIZARD -->
+      <!-- ======================================================== -->
+      <section id="report-section" class="page-section">
+        <div class="page-header">
+          <h1>Report Incident / Emergency</h1>
+          <p>Submit complaint files directly to city response networks. Fields can be set to absolute anonymous mode.</p>
+        </div>
+
+        <div class="glass-card" style="max-width: 800px; margin: 0 auto;">
+          <!-- Wizard nodes progress indicator -->
+          <div class="wizard-progress">
+            <div class="wizard-step-node active" id="node-1">
+              1
+              <span class="wizard-step-label">Reporter Info</span>
+            </div>
+            <div class="wizard-step-node" id="node-2">
+              2
+              <span class="wizard-step-label">Incident Details</span>
+            </div>
+            <div class="wizard-step-node" id="node-3">
+              3
+              <span class="wizard-step-label">Evidence Upload</span>
+            </div>
+            <div class="wizard-step-node" id="node-4">
+              4
+              <span class="wizard-step-label">Success</span>
+            </div>
+          </div>
+
+          <!-- Wizard Form Container -->
+          <form id="wizard-form" onsubmit="event.preventDefault();">
+            
+            <!-- Step 1: Reporter Identity -->
+            <div class="wizard-step-content active" id="wizard-step-1">
+              <h3 style="margin-bottom: 1.5rem;">Step 1: Contact Identity Registry</h3>
+              
+              <!-- Checkbox Toggle for Anonymous -->
+              <div class="checkbox-toggle-container">
+                <input type="checkbox" id="anonymous-toggle-input" class="checkbox-toggle-input">
+                <div class="checkbox-toggle">
+                  <div class="checkbox-toggle-thumb"></div>
+                </div>
+                <div>
+                  <strong>Report Anonymously</strong>
+                  <p style="font-size: 0.75rem; color: var(--text-secondary);">Your personal contact metadata will not be saved into the case files.</p>
+                </div>
+              </div>
+
+              <!-- Reporter Contact Fields -->
+              <div id="reporter-contact-info">
+                <div class="form-group">
+                  <label for="txt-reporter-name">Reporter Full Name</label>
+                  <input type="text" id="txt-reporter-name" placeholder="Johnathan Doe">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="txt-reporter-email">Secure Email Address</label>
+                    <input type="email" id="txt-reporter-email" placeholder="john.doe@securemail.com">
+                  </div>
+                  <div class="form-group">
+                    <label for="txt-reporter-phone">Contact Phone Number</label>
+                    <input type="text" id="txt-reporter-phone" placeholder="+1 (555) 000-0000">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Occurrence Narrative Details -->
+            <div class="wizard-step-content" id="wizard-step-2">
+              <h3 style="margin-bottom: 1.5rem;">Step 2: Incident Occurrence Details</h3>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="txt-crime-title">Short Incident Title</label>
+                  <input type="text" id="txt-crime-title" placeholder="Brief descriptive summary (e.g. Broken store window)">
+                </div>
+                <div class="form-group">
+                  <label for="select-crime-category">Crime Category</label>
+                  <select id="select-crime-category">
+                    <option value="Theft">Larceny / Theft</option>
+                    <option value="Armed Robbery">Armed Robbery</option>
+                    <option value="Vandalism">Vandalism / Property damage</option>
+                    <option value="Suspicious Behavior">Suspicious Behavior</option>
+                    <option value="Cybercrime">Cybercrime / Fraud</option>
+                    <option value="Assault">Physical Assault</option>
+                    <option value="Other">Other / Emergency</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="select-crime-severity">Incident Severity Level</label>
+                  <select id="select-crime-severity">
+                    <option value="Low">Low (Non-urgent Property Issue)</option>
+                    <option value="Medium" selected>Medium (Active threat investigation required)</option>
+                    <option value="High">High (Immediate Response Target)</option>
+                    <option value="Emergency">Emergency (Immediate danger / Threat to life)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="txt-crime-location">Incident Location / Address</label>
+                  <input type="text" id="txt-crime-location" placeholder="e.g. 5th Ave and Main St, Downtown">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="txt-crime-date">Incident Date</label>
+                  <input type="date" id="txt-crime-date">
+                </div>
+                <div class="form-group">
+                  <label for="txt-crime-time">Approximate Time</label>
+                  <input type="time" id="txt-crime-time">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="txt-crime-desc">Detailed Case Narrative</label>
+                <textarea id="txt-crime-desc" placeholder="Please describe what happened in detail, including physical descriptions of suspects, vehicle license plate numbers, or items stolen."></textarea>
+              </div>
+            </div>
+
+            <!-- Step 3: Evidence proof files -->
+            <div class="wizard-step-content" id="wizard-step-3">
+              <h3 style="margin-bottom: 1.5rem;">Step 3: Upload Evidence (Photos / Videos)</h3>
+              
+              <!-- Drag and drop zone -->
+              <div class="upload-zone" id="upload-zone">
+                <div class="upload-icon">📁</div>
+                <h3>Drag & Drop files here or click to browse</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.25rem;">Supported formats: images (.jpg, .png) or videos (.mp4) up to 5MB.</p>
+                <input type="file" id="file-input" class="file-input-hidden" multiple accept="image/*,video/*">
+              </div>
+
+              <!-- Media preview grid -->
+              <div class="preview-grid" id="preview-grid"></div>
+            </div>
+
+            <!-- Step 4: Finished Confirmation -->
+            <div class="wizard-step-content" id="wizard-step-4">
+              <div style="text-align: center; padding: 2rem;">
+                <div style="font-size: 3.5rem; color: var(--color-resolved); margin-bottom: 1rem;">✓</div>
+                <h2 style="margin-bottom: 1rem;">Case Logged Successfully</h2>
+                <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto 2rem;">
+                  Your incident has been written to the secure local registry. Please note down your tracking reference code to check investigation updates.
+                </p>
+
+                <div class="glass-card" style="display: inline-block; padding: 1.5rem 3rem; background-color: rgba(30,41,59,0.5); border-color: var(--accent-cyan); margin-bottom: 2rem;">
+                  <span style="font-size: 0.75rem; color: var(--text-muted); display: block; text-transform: uppercase; margin-bottom: 0.25rem;">Your Case Reference Tracking Code</span>
+                  <span id="success-tracking-id" style="font-size: 1.5rem; font-weight: 700; color: var(--accent-cyan); font-family: monospace;">CASE-XXXX-YYYY</span>
+                </div>
+
+                <div>
+                  <button type="button" class="btn btn-primary" onclick="restartWizard()">File Another Incident</button>
+                  <button type="button" class="btn btn-secondary" onclick="triggerNavigation('tracking')">Track Case Progress</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer navigation buttons -->
+            <div class="btn-container" id="wizard-actions">
+              <button type="button" class="btn btn-secondary" id="btn-prev" style="display: none;">
+                Previous Step
+              </button>
+              <button type="button" class="btn btn-primary btn-container-right" id="btn-next">
+                Next: Occurrence
+              </button>
+              <button type="button" class="btn btn-primary btn-container-right" id="btn-submit" style="display: none;">
+                File Case Report
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SECTION 3: COMPLAINT STATUS TRACKING -->
+      <!-- ======================================================== -->
+      <section id="tracking-section" class="page-section">
+        <div class="page-header">
+          <h1>Track Complaint Registry Records</h1>
+          <p>Search existing database case files to view live investigation timeline updates and official officer comments.</p>
+        </div>
+
+        <div class="tracking-wrapper">
+          <div class="glass-card">
+            <h3>Enter Reference Tracking Code</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Check status matching code e.g. CASE-7392-AX91</p>
+
+            <div class="search-box">
+              <input type="text" id="txt-track-id" placeholder="e.g. CASE-7392-AX91" style="flex-grow: 1;">
+              <button class="btn btn-primary" id="btn-track-search">
+                Check Status
+              </button>
+            </div>
+          </div>
+
+          <!-- Tracking Results Card -->
+          <div class="glass-card tracking-result-card" id="tracking-result-card">
+            <div id="track-result-content">
+              <!-- Dynamically populated inside app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SECTION 4: ADMIN PORTAL & DASHBOARD -->
+      <!-- ======================================================== -->
+      <section id="admin-section" class="page-section">
+        
+        <!-- Case 1: Unauthorized Admin (Login Page) -->
+        <div id="admin-auth-view" class="login-wrapper page-section active">
+          <div class="glass-card">
+            <div style="text-align: center; margin-bottom: 2rem;">
+              <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔒</div>
+              <h2>Administrative Console</h2>
+              <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">Provide access credentials to login</p>
+            </div>
+
+            <form id="admin-login-form">
+              <div class="form-group">
+                <label for="txt-admin-user">Administrative Username</label>
+                <input type="text" id="txt-admin-user" placeholder="e.g. admin" value="admin" required>
+              </div>
+              <div class="form-group" style="margin-bottom: 2rem;">
+                <label for="txt-admin-pass">Access Security Key (Password)</label>
+                <input type="password" id="txt-admin-pass" placeholder="Password" value="admin1234" required>
+              </div>
+              
+              <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                Unlock Console Dashboard
+              </button>
+
+              <div style="margin-top: 1.5rem; font-size: 0.75rem; color: var(--text-muted); text-align: center; background: rgba(30,41,59,0.3); padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--glass-border);">
+                💡 <strong>Demo Credentials</strong><br>
+                User: <code style="color:var(--accent-cyan)">admin</code> | Password: <code style="color:var(--accent-cyan)">admin1234</code>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Case 2: Authorized Admin (Dashboard View) -->
+        <div id="admin-dashboard-view" style="display: none;">
+          <div class="page-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h1>Security Operations Console</h1>
+              <p>Registry monitoring dashboard, case investigations, and filtering options.</p>
+            </div>
+            <div>
+              <button class="btn btn-secondary" onclick="exportAllDatabaseRecords()">
+                Backup Database (JSON)
+              </button>
+              <button class="btn btn-danger" id="btn-logout">
+                Lock Console
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards Grid -->
+          <div class="dashboard-stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon primary">🗄️</div>
+              <div>
+                <div class="stat-number" id="stat-total-cases">0</div>
+                <div class="stat-label">Total Records</div>
+              </div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon warning">⏳</div>
+              <div>
+                <div class="stat-number" id="stat-pending-cases">0</div>
+                <div class="stat-label">Pending Review</div>
+              </div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon success">🔍</div>
+              <div>
+                <div class="stat-number" id="stat-active-investigations">0</div>
+                <div class="stat-label">Investigating</div>
+              </div>
+            </div>
+            
+            <div class="stat-card">
+              <div class="stat-icon danger">🚨</div>
+              <div>
+                <div class="stat-number" id="stat-emergency-cases">0</div>
+                <div class="stat-label">Emergencies</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics Charts -->
+          <div class="analytics-grid">
+            <div class="glass-card">
+              <h3>Crime Category Frequency Chart</h3>
+              <div class="chart-container" id="chart-category">
+                <!-- SVG dynamically drawn inside app.js -->
+              </div>
+            </div>
+            <div class="glass-card">
+              <h3>Incident Severity Distribution</h3>
+              <div class="chart-container" id="chart-severity">
+                <!-- SVG dynamically drawn inside app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Case List Management Table -->
+          <div class="glass-card">
+            <h3 style="margin-bottom: 1.25rem;">Complaints Security Registry Records</h3>
+            
+            <!-- Filters Panel Toolbar -->
+            <div class="filters-toolbar">
+              <div class="filter-item search-input-wrapper">
+                <label for="filter-search">Search Keyword</label>
+                <input type="text" id="filter-search" placeholder="Search by case ID, title, description or location...">
+              </div>
+
+              <div class="filter-item">
+                <label for="filter-category">Category</label>
+                <select id="filter-category">
+                  <option value="all">All Categories</option>
+                  <option value="Theft">Larceny / Theft</option>
+                  <option value="Armed Robbery">Armed Robbery</option>
+                  <option value="Vandalism">Vandalism / Damage</option>
+                  <option value="Suspicious Behavior">Suspicious Behavior</option>
+                  <option value="Cybercrime">Cybercrime / Fraud</option>
+                  <option value="Assault">Physical Assault</option>
+                  <option value="Other">Other / Emergency</option>
+                </select>
+              </div>
+
+              <div class="filter-item">
+                <label for="filter-status">Status</label>
+                <select id="filter-status">
+                  <option value="all">All Statuses</option>
+                  <option value="Pending Review">Pending Review</option>
+                  <option value="Under Investigation">Under Investigation</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Dismissed">Dismissed</option>
+                </select>
+              </div>
+
+              <div class="filter-item">
+                <label for="filter-severity">Severity</label>
+                <select id="filter-severity">
+                  <option value="all">All Severities</option>
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                  <option value="Emergency">Emergency</option>
+                </select>
+              </div>
+
+              <div class="filter-item">
+                <label for="filter-start-date">Logged From</label>
+                <input type="date" id="filter-start-date">
+              </div>
+
+              <div class="filter-item">
+                <label for="filter-end-date">Logged To</label>
+                <input type="date" id="filter-end-date">
+              </div>
+            </div>
+
+            <!-- Main Cases Table -->
+            <div class="table-responsive">
+              <table class="cases-table">
+                <thead>
+                  <tr>
+                    <th>Case Reference</th>
+                    <th>Report Title</th>
+                    <th>Category</th>
+                    <th>Severity</th>
+                    <th>Log Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="cases-table-body">
+                  <!-- Dynamically populated from database.js -->
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+      
+    </main>
+
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL DIALOG: CASE DETAILS OVERLAY -->
+  <!-- ======================================================== -->
+  <div class="modal-overlay" id="case-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-case-title" style="font-size:1.25rem;">CASE-0000-XX00 : Title Here</h2>
+          <span style="font-size:0.75rem; color:var(--text-muted)">Secured Citizen Statement File</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <span class="status-pill pending" id="modal-status-pill">Pending</span>
+          <button class="modal-close-btn">&times;</button>
+        </div>
+      </div>
+      
+      <!-- Modal Inner Details View -->
+      <div class="modal-body">
+        <div id="modal-body">
+          <!-- Dynamically populated inside app.js -->
+        </div>
+
+        <hr style="border:0; height:1px; background:var(--glass-border); margin:2rem 0;">
+
+        <!-- Administration Actions Update Form -->
+        <div>
+          <div class="modal-section-title">Investigation Registry Actions</div>
+          
+          <div class="form-row" style="align-items:flex-end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="modal-update-status">Modify Investigation Status</label>
+              <select id="modal-update-status">
+                <option value="Pending Review">Pending Review</option>
+                <option value="Under Investigation">Under Investigation</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Dismissed">Dismissed</option>
+              </select>
+            </div>
+            
+            <div class="form-group" style="flex-grow:2; margin-bottom:0;">
+              <label for="txt-modal-update-note">Timeline Action Update / Investigation Notes</label>
+              <input type="text" id="txt-modal-update-note" placeholder="Write official details regarding case status adjustments (e.g. Officer Miller assigned to secure cctv)...">
+            </div>
+            
+            <div style="display:flex; gap:0.5rem;">
+              <button class="btn btn-primary" id="btn-save-status">Commit Update</button>
+              <button class="btn btn-secondary" id="btn-export-case">Export File</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- LIGHTBOX EVIDENCE VIEWER -->
+  <!-- ======================================================== -->
+  <div class="lightbox-overlay" id="lightbox-overlay">
+    <button class="lightbox-close" id="lightbox-close">&times;</button>
+    <div class="lightbox-content" id="lightbox-content"></div>
+  </div>
+
+  <!-- LOAD BUSINESS SCRIPTS -->
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
